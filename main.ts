@@ -3,13 +3,13 @@ const e=process.env,I=e.MAKEFUN_INPUT_DIR??'/input',O=e.MAKEFUN_OUTPUT_DIR??'/ou
 const[e0,e1,e2,e3,e4,e5,e6]='#DIV/0! #VALUE! #REF! #NAME? #N/A #NUM! #CIRC!'.split(' ').map(c=>new String(c)),isE=v=>v instanceof String,fin=x=>isFinite(x)?x:e5;
 const K=/\s*(?:(\d+\.?\d*)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)(?![\w.(])|([A-Za-z_][\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/gy;
 function P(s){const t=[...s.matchAll(K)];let i=0;const o=v=>t[i]?.[5]==v;
-const b=(n,q)=>()=>{let a=n();while(t[i]&&q.includes(t[i][5]))a=['b',t[i++][5],a,n()];return a};
+const b=(n,q)=>()=>{let a=n();while(q.includes(t[i]?.[5]))a=['b',t[i++][5],a,n()];return a};
 const p=()=>{const x=t[i++];
 if(x[1])return['l',+x[1]];
 if(x[2])return['l',x[2].slice(1,-1).replaceAll('""','"')];
 if(x[3]){const[a,d=a]=x[3].replaceAll('$','').split(':').map(s=>[s.charCodeAt(0)-64,+s.slice(1)]);const q=[Math.min(a[0],d[0]),Math.min(a[1],d[1]),Math.max(a[0],d[0]),Math.max(a[1],d[1])];return[a==d?'r':'g',...q]}
 if(x[4]){const w=x[4].toUpperCase();if(o('(')){i++;const a=[];if(!o(')'))do{a.push(c())}while(o(',')&&i++);i++;return['f',w,a]}if(w=='TRUE'||w=='FALSE')return['l',w=='TRUE'];return['n',w]}
-const e=c();i++;return e};
+const e=c();return i++,e};
 const u=()=>o('-')||o('+')?['u',t[i++][5],u()]:p();
 const g=()=>{let a=u();while(o('%')){i++;a=['p',a]}return a};
 const c=b(b(b(b(b(g,'^'),'*/'),'+-'),'&'),'=<><=>=');
